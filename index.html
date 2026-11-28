@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Class 4 Programming • Road to 2027</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap');
 
@@ -160,6 +162,59 @@
             font-size: 0.95rem;
         }
 
+        .qr-section {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px dashed #30363d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .qr-frame {
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #3fb950;
+            box-shadow: 0 0 18px rgba(63, 185, 80, 0.35);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-label-ku {
+            color: #e6edf3;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .qr-label-en {
+            color: #3fb950;
+            font-size: 0.8rem;
+        }
+
+        .author-footer {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(48, 54, 61, 0.6);
+            font-size: 0.86rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            background: linear-gradient(90deg, #ff5f56, #ffd700, #3fb950, #58a6ff, #d2a8ff, #ff7b72, #ff5f56);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbowShift 5s linear infinite;
+        }
+
+        @keyframes rainbowShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
@@ -231,10 +286,28 @@ students = [
                 <h2>🎉 Happy New Year 2027 & Merry Christmas! 🎉</h2>
                 <p>Piroz be la hamu mamosta barezakan u xwendkarani Qonaxi 4i Programming! Saliki pr la sarkawtn u kodi be Error bet bo hamuman. 💻✨</p>
             </div>
+
+            <div class="qr-section">
+                <div class="qr-frame">
+                    <div id="qrcode"></div>
+                </div>
+                <div class="qr-label-ku">سکان بکە بۆ بینینی پرۆژەکە</div>
+                <div class="qr-label-en">Scan for Live 2027 Tree</div>
+                <div class="author-footer">by Yara Azad • sabgha 4 programming</div>
+            </div>
         </div>
     </div>
 
     <script>
+        new QRCode(document.getElementById("qrcode"), {
+            text: "https://californeacalifornea35-oss.github.io/Christmas27",
+            width: 130,
+            height: 130,
+            colorDark: "#0d1117",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
