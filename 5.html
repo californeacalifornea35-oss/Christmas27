@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 4 Programming • Road to 2027</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: 'Fira Code', monospace;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .terminal-window {
+            background: rgba(22, 27, 34, 0.92);
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 750px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            z-index: 2;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .terminal-header {
+            background: #161b22;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        .title {
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 0.85rem;
+            color: #8b949e;
+        }
+
+        .terminal-body {
+            padding: 25px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .tree-code {
+            text-align: center;
+            white-space: pre-wrap;
+            margin-bottom: 20px;
+        }
+
+        .star { color: #ffd700; font-weight: bold; text-shadow: 0 0 10px #ffd700; }
+        
+        .tree-green, .tree-green span:not(.orn) {
+            color: #3fb950 !important;
+        }
+
+        .orn {
+            font-weight: bold;
+            display: inline-block;
+            animation: twinkle 1.8s infinite alternate;
+        }
+        .orn-red { color: #ff5f56 !important; text-shadow: 0 0 8px #ff5f56; }
+        .orn-gold { color: #ffd700 !important; text-shadow: 0 0 8px #ffd700; animation-delay: 0.3s; }
+        .orn-blue { color: #58a6ff !important; text-shadow: 0 0 8px #58a6ff; animation-delay: 0.6s; }
+        .orn-purple { color: #d2a8ff !important; text-shadow: 0 0 8px #d2a8ff; animation-delay: 0.9s; }
+        .orn-pink { color: #ff7b72 !important; text-shadow: 0 0 8px #ff7b72; animation-delay: 1.2s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.65; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.15); }
+        }
+
+        .trunk { color: #d29922; font-weight: bold; }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .run-btn {
+            background: linear-gradient(135deg, #238636, #2ea043);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-family: 'Fira Code', monospace;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(46, 160, 67, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .run-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(46, 160, 67, 0.8);
+        }
+
+        #celebration-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(13, 17, 23, 0.85);
+            border: 1px solid #ffd700;
+            border-radius: 8px;
+            text-align: center;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        #celebration-box h2 {
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-size: 1.35rem;
+        }
+
+        #celebration-box p {
+            color: #e6edf3;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .terminal-body { font-size: 0.72rem; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="terminal-window">
+        <div class="terminal-header">
+            <div class="dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+            </div>
+            <div class="title">stage4_christmas_2027.py</div>
+        </div>
+        
+        <div class="terminal-body">
+            <div class="tree-code">
+<span class="star">★ 2027 ★</span>
+<span class="tree-green"><span class="orn orn-red">●</span> <span class="keyword">import</span> happiness <span class="orn orn-gold">●</span>
+<span class="orn orn-blue">●</span> <span class="keyword">from</span> class_4 <span class="keyword">import</span> * <span class="orn orn-purple">●</span>
+year = 2026; <span class="orn orn-pink">●</span> year += 1
+<span class="keyword">if</span> year == 2027: <span class="func">print</span>(<span class="string">"🎄"</span>)
+
+<span class="orn orn-gold">●</span> <span class="comment"># --- Institute Leadership ---</span> <span class="orn orn-red">●</span>
+principal = <span class="string">"Mr. Kamaran"</span> <span class="orn orn-blue">●</span>
+<span class="orn orn-purple">●</span> vice_principal = <span class="string">"Mr. Mhamed"</span>
+special_thanks = <span class="string">"Mr. Zakarya"</span> <span class="orn orn-pink">●</span>
+
+<span class="orn orn-blue">●</span> <span class="comment"># --- Class 4 Programming Instructors ---</span> <span class="orn orn-gold">●</span>
+instructors = [
+  <span class="string">"Mrs. Marlin"</span>, <span class="orn orn-red">●</span> <span class="string">"Mrs. Tamara"</span>, <span class="string">"Mrs. Midea"</span>, <span class="orn orn-purple">●</span> <span class="string">"Mrs. Sumaya"</span>,
+  <span class="orn orn-gold">●</span> <span class="string">"Mr. Ibrahim"</span>, <span class="string">"Mr. Waled"</span>, <span class="orn orn-pink">●</span> <span class="string">"Mrs. Mahabad"</span>
+]
+
+<span class="orn orn-red">●</span> <span class="comment"># --- Class 4 Programming Students ---</span> <span class="orn orn-blue">●</span>
+students = [
+  <span class="string">"Yara"</span>, <span class="orn orn-gold">●</span> <span class="string">"Aya"</span>, <span class="string">"Gashbin"</span>, <span class="orn orn-purple">●</span> <span class="string">"Xanda"</span>, <span class="string">"Zin"</span>,
+  <span class="orn orn-pink">●</span> <span class="string">"Mahasti"</span>, <span class="string">"Gala"</span>, <span class="orn orn-blue">●</span> <span class="string">"Lara"</span>, <span class="string">"Dalya"</span>,
+  <span class="string">"Didan"</span>, <span class="orn orn-red">●</span> <span class="string">"Solav"</span>, <span class="string">"Huda"</span>, <span class="orn orn-gold">●</span> <span class="string">"Darin"</span>,
+  <span class="orn orn-purple">●</span> <span class="string">"Sara"</span>, <span class="string">"Aland"</span>, <span class="orn orn-pink">●</span> <span class="string">"Karvan"</span>, <span class="string">"Amjad"</span>,
+  <span class="string">"Rekan"</span>, <span class="orn orn-blue">●</span> <span class="string">"Sami"</span>, <span class="string">"Areen"</span>, <span class="orn orn-red">●</span> <span class="string">"Balen"</span>
+]
+
+<span class="orn orn-gold">●</span> <span class="keyword">for</span> mentor <span class="keyword">in</span> [principal, vice_principal, special_thanks] + instructors:
+    <span class="func">guide_future</span>(mentor, 2027) <span class="orn orn-purple">●</span>
+
+<span class="orn orn-pink">●</span> <span class="keyword">for</span> friend <span class="keyword">in</span> students:
+    <span class="func">wish_success</span>(friend, 2027) <span class="orn orn-blue">●</span></span>
+
+<span class="trunk"># ==============</span>
+<span class="trunk">#   || 2027 ||</span>
+<span class="trunk"># ==============</span>
+            </div>
+
+            <div class="btn-container">
+                <button class="run-btn" onclick="execute2027()">▶ Run 2027.exe</button>
+            </div>
+
+            <div id="celebration-box">
+                <h2>🎉 Happy New Year 2027 & Merry Christmas! 🎉</h2>
+                <p>Piroz be la hamu mamosta barezakan u xwendkarani Qonaxi 4i Programming! Saliki pr la sarkawtn u kodi be Error bet bo hamuman. 💻✨</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let snowflakes = [];
+        let particles = [];
+
+        for (let i = 0; i < 100; i++) {
+            snowflakes.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 3 + 1,
+                speed: Math.random() * 1.5 + 0.5
+            });
+        }
+
+        function createFirework(x, y) {
+            const colors = ['#ff5f56', '#ffbd2e', '#27c93f', '#58a6ff', '#d2a8ff', '#ffd700'];
+            for (let i = 0; i < 40; i++) {
+                const angle = (Math.PI * 2 / 40) * i;
+                const speed = Math.random() * 4 + 2;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1
+                });
+            }
+        }
+
+        function execute2027() {
+            document.getElementById('celebration-box').style.display = 'block';
+
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createFirework(
+                        Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+                        Math.random() * canvas.height * 0.5 + canvas.height * 0.1
+                    );
+                }, i * 400);
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.beginPath();
+            for (let flake of snowflakes) {
+                ctx.moveTo(flake.x, flake.y);
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                flake.y += flake.speed;
+                if (flake.y > canvas.height) {
+                    flake.y = 0;
+                    flake.x = Math.random() * canvas.width;
+                }
+            }
+            ctx.fill();
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+                ctx.fill();
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= 0.015;
+                if (p.alpha <= 0) particles.splice(i, 1);
+            }
+            ctx.globalAlpha = 1;
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
