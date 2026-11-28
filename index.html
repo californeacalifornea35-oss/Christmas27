@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -94,9 +93,17 @@
 
         .star { color: #ffd700; font-weight: bold; text-shadow: 0 0 10px #ffd700; }
         
-        .tree-green, .tree-green span:not(.orn) {
+        .tree-green, .tree-green span:not(.orn):not(.yara-rainbow) {
             color: #3fb950 !important;
         }
+
+        .yara-rainbow {
+            font-weight: 700;
+        }
+        .y-1 { color: #ff5f56 !important; text-shadow: 0 0 8px rgba(255, 95, 86, 0.6); }
+        .y-2 { color: #ffd700 !important; text-shadow: 0 0 8px rgba(255, 215, 0, 0.6); }
+        .y-3 { color: #58a6ff !important; text-shadow: 0 0 8px rgba(88, 166, 255, 0.6); }
+        .y-4 { color: #d2a8ff !important; text-shadow: 0 0 8px rgba(210, 168, 255, 0.6); }
 
         .orn {
             font-weight: bold;
@@ -196,18 +203,21 @@
         }
 
         .author-footer {
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px solid rgba(48, 54, 61, 0.6);
-            font-size: 0.86rem;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(48, 54, 61, 0.7);
+            font-size: 0.95rem;
             font-weight: 700;
-            letter-spacing: 0.4px;
-            background: linear-gradient(90deg, #ff5f56, #ffd700, #3fb950, #58a6ff, #d2a8ff, #ff7b72, #ff5f56);
+            letter-spacing: 0.5px;
+            display: inline-block;
+            color: #ffd700;
+            background: linear-gradient(90deg, #ff5f56, #ffbd2e, #ffd700, #3fb950, #58a6ff, #d2a8ff, #ff7b72, #ff5f56);
             background-size: 300% 100%;
             -webkit-background-clip: text;
             background-clip: text;
-            color: transparent;
-            animation: rainbowShift 5s linear infinite;
+            -webkit-text-fill-color: transparent;
+            animation: rainbowShift 4s linear infinite;
+            filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.25));
         }
 
         @keyframes rainbowShift {
@@ -251,6 +261,7 @@ year = 2026; <span class="orn orn-pink">●</span> year += 1
 principal = <span class="string">"Mr. Kamaran"</span> <span class="orn orn-blue">●</span>
 <span class="orn orn-purple">●</span> vice_principal = <span class="string">"Mr. Mhamed"</span>
 special_thanks = <span class="string">"Mr. Zakarya"</span> <span class="orn orn-pink">●</span>
+<span class="orn orn-gold">●</span> assistant_principal = <span class="string">"Mr. Ardalan"</span> <span class="orn orn-blue">●</span>
 
 <span class="orn orn-blue">●</span> <span class="comment"># --- Class 4 Programming Instructors ---</span> <span class="orn orn-gold">●</span>
 instructors = [
@@ -260,14 +271,15 @@ instructors = [
 
 <span class="orn orn-red">●</span> <span class="comment"># --- Class 4 Programming Students ---</span> <span class="orn orn-blue">●</span>
 students = [
-  <span class="string">"Yara"</span>, <span class="orn orn-gold">●</span> <span class="string">"Aya"</span>, <span class="string">"Gashbin"</span>, <span class="orn orn-purple">●</span> <span class="string">"Xanda"</span>, <span class="string">"Zin"</span>,
+  "<span class="yara-rainbow"><span class="y-1">Y</span><span class="y-2">a</span><span class="y-3">r</span><span class="y-4">a</span></span>", <span class="orn orn-gold">●</span> <span class="string">"Aya"</span>, <span class="string">"Gashbin"</span>, <span class="orn orn-purple">●</span> <span class="string">"Xanda"</span>, <span class="string">"Zin"</span>,
   <span class="orn orn-pink">●</span> <span class="string">"Mahasti"</span>, <span class="string">"Gala"</span>, <span class="orn orn-blue">●</span> <span class="string">"Lara"</span>, <span class="string">"Dalya"</span>,
   <span class="string">"Didan"</span>, <span class="orn orn-red">●</span> <span class="string">"Solav"</span>, <span class="string">"Huda"</span>, <span class="orn orn-gold">●</span> <span class="string">"Darin"</span>,
   <span class="orn orn-purple">●</span> <span class="string">"Sara"</span>, <span class="string">"Aland"</span>, <span class="orn orn-pink">●</span> <span class="string">"Karvan"</span>, <span class="string">"Amjad"</span>,
-  <span class="string">"Rekan"</span>, <span class="orn orn-blue">●</span> <span class="string">"Sami"</span>, <span class="string">"Areen"</span>, <span class="orn orn-red">●</span> <span class="string">"Balen"</span>
+  <span class="string">"Rekan"</span>, <span class="orn orn-blue">●</span> <span class="string">"Areen"</span>, <span class="orn orn-red">●</span> <span class="string">"Balen"</span>,
+  <span class="orn orn-gold">●</span> <span class="string">"Hiva"</span>, <span class="orn orn-purple">●</span> <span class="string">"Sabrin"</span>, <span class="orn orn-pink">●</span> <span class="string">"Sami"</span>
 ]
 
-<span class="orn orn-gold">●</span> <span class="keyword">for</span> mentor <span class="keyword">in</span> [principal, vice_principal, special_thanks] + instructors:
+<span class="orn orn-gold">●</span> <span class="keyword">for</span> mentor <span class="keyword">in</span> [principal, vice_principal, special_thanks, assistant_principal] + instructors:
     <span class="func">guide_future</span>(mentor, 2027) <span class="orn orn-purple">●</span>
 
 <span class="orn orn-pink">●</span> <span class="keyword">for</span> friend <span class="keyword">in</span> students:
