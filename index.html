@@ -8,7 +8,7 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap');
 
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -160,13 +160,26 @@
 
         #celebration-box h2 {
             color: #ffd700;
-            margin-bottom: 10px;
-            font-size: 1.35rem;
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+            line-height: 1.6;
         }
 
-        #celebration-box p {
+        .msg-ku {
             color: #e6edf3;
             font-size: 0.95rem;
+            line-height: 1.85;
+            direction: rtl;
+            margin-bottom: 14px;
+        }
+
+        .msg-en {
+            color: #9ecbff;
+            font-size: 0.88rem;
+            line-height: 1.7;
+            direction: ltr;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(255, 215, 0, 0.35);
         }
 
         .qr-section {
@@ -295,8 +308,9 @@ students = [
             </div>
 
             <div id="celebration-box">
-                <h2>🎉 Happy New Year 2027 & Merry Christmas! 🎉</h2>
-                <p>Piroz be la hamu mamosta barezakan u xwendkarani Qonaxi 4i Programming! Saliki pr la sarkawtn u kodi be Error bet bo hamuman. 💻✨</p>
+                <h2>🎉 ساڵی نوێی ٢٠٢٧ و کریسمس پیرۆز بێت! • Happy New Year 2027 & Merry Christmas! 🎉</h2>
+                <p class="msg-ku">ساڵی نوێ پیرۆز بێت لە هەموو مامۆستا و خوێندکارانی پەیمانگەی کۆمپیوتەری هەولێر بە هەر ٥ قۆناغەوە. هیوادارم ساڵێکی پڕ لە سەرکەوتن بێت بۆ هەموومان، بە هیوای ساڵێکی خۆش و پڕ لە خێر و بەرەکەت بۆ هەموو مامۆستا و خوێندکارانی پەیمانگەی کۆمپیوتەری هەولێر. 💻✨</p>
+                <p class="msg-en">Happy New Year to all teachers and students of Erbil Computer Institute across all 5 stages! Wishing us all a year full of success, with hopes for a happy year filled with goodness and blessings for all teachers and students of Erbil Computer Institute. 💻✨</p>
             </div>
 
             <div class="qr-section">
